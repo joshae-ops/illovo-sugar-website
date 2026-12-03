@@ -75,6 +75,26 @@ a {
   color: var(--green) !important;
 }
 
+/* MOBILE MENU BUTTON */
+.site-navbar .navbar-toggler {
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  padding: 8px 11px;
+  background: #fff;
+  outline: none;
+}
+
+.site-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 .2rem rgba(23,107,58,.2);
+}
+
+/* FORCE VISIBLE HAMBURGER ICON */
+.site-navbar .navbar-toggler-icon {
+  width: 1.5em;
+  height: 1.5em;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23176b3a' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
 /* DROPDOWN MENU */
 .dropdown-menu {
   border: 0;
@@ -240,6 +260,7 @@ a {
 }
 
 .feature-box .bi {
+  display: inline-block;
   font-size: 1.6rem;
   color: var(--green);
 }
@@ -299,8 +320,43 @@ a {
 
 /* TABLET AND SMALLER SCREENS */
 @media (max-width: 991.98px) {
+
+  /* TOP NAVIGATION */
+  .topbar {
+    position: relative;
+  }
+
+  .topbar .container {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar .container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar .nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .topbar .nav-link {
+    white-space: nowrap;
+    padding: .55rem .65rem;
+  }
+
+  /* SOCIAL ICONS */
+  .topbar .social-links {
+    display: none;
+  }
+
+  /* MAIN NAVIGATION */
   .site-navbar {
+    position: sticky;
     top: 0;
+    z-index: 1030;
   }
 
   .site-navbar .navbar-nav {
@@ -309,29 +365,38 @@ a {
 
   .site-navbar .navbar-collapse {
     padding: .7rem 0 1rem;
+    background: #fff;
   }
 
   .site-navbar .nav-link {
     padding: .55rem .2rem !important;
   }
 
-  .topbar .nav {
-    justify-content: center;
+  .site-navbar .dropdown-menu {
+    box-shadow: none;
+    border: 1px solid #edf0ea;
   }
 
-  .topbar .social-links {
-    display: none;
-  }
 }
 
 /* MOBILE SCREENS */
 @media (max-width: 575.98px) {
+
+  .site-navbar .navbar-brand img {
+    width: 68px;
+    height: 68px;
+  }
+
   .hero .carousel-item {
     height: 350px;
   }
 
   .hero-caption p {
     max-width: 95%;
+  }
+
+  .hero-caption h1 {
+    font-size: 2rem;
   }
 
   .product-card img {
@@ -341,4 +406,9 @@ a {
   .content-section {
     padding: 3rem 0;
   }
+
+  .impact-image {
+    height: 230px;
+  }
+
 }
